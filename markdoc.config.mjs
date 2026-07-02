@@ -82,6 +82,15 @@ export default defineMarkdocConfig({
                 features: { type: Array },
             },
         },
+        Button: {
+            render: component('./src/components/Button.astro'),
+            attributes: {
+                text: { type: String },
+                href: { type: String },
+                variant: { type: String },
+                target: { type: String },
+            },
+        },
         Badge: {
             render: component('./src/components/Badge.astro'),
             attributes: {

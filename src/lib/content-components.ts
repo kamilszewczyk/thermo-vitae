@@ -153,6 +153,26 @@ export const contentComponents = {
             ),
         },
     }),
+    // --- Button ---
+    Button: block({
+        label: "Button",
+        schema: {
+            text: fields.text({ label: "Text" }),
+            href: fields.text({ label: "Link (href)" }),
+            variant: fields.select({
+                label: "Variant",
+                options: [
+                    { label: "Solid (green background)", value: "solid" },
+                    { label: "Outline (white background)", value: "outline" },
+                ],
+                defaultValue: "solid",
+            }),
+            target: fields.text({
+                label: "Target (e.g. _blank)",
+            }),
+        },
+    }),
+
     // --- Badge ---
     Badge: block({
         label: "Badge",
