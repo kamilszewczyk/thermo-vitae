@@ -7,6 +7,7 @@ import react from "@astrojs/react";
 import markdoc from "@astrojs/markdoc";
 import keystatic from '@keystatic/astro'
 import vercel from '@astrojs/vercel';
+import sitemap from '@astrojs/sitemap';
 
 const siteMode = process.env.SITE_MODE ?? 'production';
 const hostingProvider = process.env.HOSTING_PROVIDER ?? 'none';
@@ -15,6 +16,7 @@ const useVercelAdapter = enableKeystatic && hostingProvider === 'vercel';
 
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://thermo-vitae.eu',
   output: enableKeystatic ? 'server' : 'static',
   adapter: useVercelAdapter ? vercel({
       includeFiles: [
@@ -31,6 +33,7 @@ export default defineConfig({
     react(),
     markdoc(),
     ...(enableKeystatic ? [keystatic()] : []),
+    sitemap(),
   ],
   security: {
     allowedDomains: [
